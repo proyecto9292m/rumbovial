@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contacto | Rumbo Vial</title>
 <meta name="description" content="Contacta con Rumbo Vial. Guía educativa gratuita sobre seguridad vial y movilidad con propósito en Colombia.">
+<meta name="author" content="PAULA ANDREA BOHORQUEZ JIMENEZ — Rumbo Vial">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0f1f12">
+<meta name="theme-color" content="#0f2413">
+<link rel="canonical" href="https://salmon-dune-03a2fb810.5.azurestaticapps.net/contacto.html">
 <link rel="icon" href="img/favicon.ico" type="image/x-icon">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -31,63 +33,36 @@ body{
 a{ color:var(--verde-700); text-decoration:none; transition:color var(--trans); }
 a:hover{ color:var(--verde-500); }
 
-/* ===== COOKIES ===== */
-#aceptar, #rechazar{ position:absolute; top:-9999px; }
-.cookie-overlay{
-  position:fixed; inset:0; background:rgba(10,26,13,0.82);
-  backdrop-filter:blur(6px); z-index:9998;
-}
+/* ===== AVISO INFERIOR NO OBSTRUCTIVO ===== */
 .cookie-banner{
-  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
-  padding:24px; z-index:9999;
+  position:fixed; left:16px; right:16px; bottom:16px;
+  display:none; justify-content:center; z-index:9999; pointer-events:none;
 }
+body.cookies-pendientes .cookie-banner{ display:flex; }
 .cookie-modal{
-  background:var(--blanco); max-width:520px; width:100%;
-  padding:48px 40px; border-radius:4px;
-  box-shadow:0 30px 80px rgba(0,0,0,0.45); text-align:center;
-  border:1px solid var(--verde-300); border-top:4px solid var(--verde-700);
-  animation:entradaCookie 0.55s cubic-bezier(0.34,1.56,0.64,1);
+  background:var(--blanco); max-width:920px; width:100%;
+  padding:18px 24px; border-radius:4px;
+  box-shadow:0 12px 32px rgba(10,26,13,0.18);
+  border:1px solid var(--verde-300); border-left:4px solid var(--verde-700);
+  display:flex; align-items:center; justify-content:space-between;
+  gap:20px; flex-wrap:wrap; pointer-events:auto;
 }
-@keyframes entradaCookie{
-  from{ transform:scale(0.9) translateY(24px); opacity:0; }
-  to{ transform:scale(1) translateY(0); opacity:1; }
-}
-.cookie-modal h2{
-  font-family:var(--fuente); font-size:1.55rem; margin-bottom:12px;
-  color:var(--verde-900); font-weight:700; line-height:1.25;
-}
-.cookie-modal p{
-  font-size:0.93rem; color:var(--texto-suave); margin-bottom:30px; line-height:1.7;
-}
-.cookie-acciones{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-.cookie-acciones .boton-cookie{
-  display:inline-block; padding:14px 34px; border-radius:3px;
-  font-weight:700; font-size:0.88rem; text-decoration:none;
-  transition:all var(--trans); min-width:150px; text-align:center;
-  font-family:var(--fuente-sans); letter-spacing:0.03em;
-}
-.boton-cookie.aceptar{
-  background:var(--verde-700); color:var(--blanco); border:1.5px solid var(--verde-700);
-}
+.cookie-texto{ flex:1; min-width:250px; }
+.cookie-modal h2{ font-family:var(--fuente); font-size:1.1rem; margin-bottom:4px;
+  color:var(--verde-900); font-weight:700; line-height:1.25; }
+.cookie-modal p{ font-size:0.86rem; color:var(--texto-suave); margin-bottom:6px; line-height:1.5; }
+.cookie-acciones{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.cookie-acciones .boton-cookie{ display:inline-block; padding:10px 24px; border-radius:3px;
+  font-weight:700; font-size:0.84rem; text-decoration:none; transition:all var(--trans);
+  text-align:center; font-family:var(--fuente-sans); letter-spacing:0.03em;
+  cursor:pointer; }
+.boton-cookie.aceptar{ background:var(--verde-700); color:var(--blanco); border:1.5px solid var(--verde-700); }
 .boton-cookie.aceptar:hover{ background:var(--verde-500); border-color:var(--verde-500); }
-.boton-cookie.rechazar{
-  background:transparent; color:var(--verde-800); border:1.5px solid var(--verde-300);
-}
+.boton-cookie.rechazar{ background:transparent; color:var(--verde-800); border:1.5px solid var(--verde-300); }
 .boton-cookie.rechazar:hover{ border-color:var(--verde-600); color:var(--verde-600); }
-.cookie-enlaces{ margin-top:22px; font-size:0.8rem; color:var(--texto-suave); }
+.cookie-enlaces{ font-size:0.78rem; color:var(--texto-suave); }
 .cookie-enlaces a{ color:var(--verde-700); font-weight:600; }
 .cookie-enlaces a:hover{ text-decoration:underline; }
-
-#aceptar:target ~ .cookie-overlay, #aceptar:target ~ .cookie-banner,
-#rechazar:target ~ .cookie-overlay, #rechazar:target ~ .cookie-banner{ display:none; }
-.contenido-principal{ display:none; }
-#aceptar:target ~ .contenido-principal, #rechazar:target ~ .contenido-principal{
-  display:block; animation:aparecer 0.5s ease;
-}
-@keyframes aparecer{
-  from{ opacity:0; transform:translateY(14px); }
-  to{ opacity:1; transform:translateY(0); }
-}
 
 /* ===== CABECERA ===== */
 .cabecera{
@@ -97,7 +72,7 @@ a:hover{ color:var(--verde-500); }
 }
 .barra-nav{
   display:flex; align-items:center; justify-content:space-between;
-  padding:20px 32px; max-width:var(--max); margin:0 auto;
+  padding:20px 32px; max-width:var(--max); margin:0 auto; flex-wrap:wrap; gap:12px;
 }
 .logo{
   display:flex; align-items:center; gap:14px;
@@ -110,7 +85,7 @@ a:hover{ color:var(--verde-500); }
   display:grid; place-items:center; font-size:1rem; transition:all var(--trans);
 }
 .logo:hover .logo-icono{ background:var(--verde-600); color:var(--blanco); }
-.menu{ display:flex; gap:4px; list-style:none; align-items:center; }
+.menu{ display:flex; gap:4px; list-style:none; align-items:center; flex-wrap:wrap; }
 .menu a{
   color:var(--texto-suave); padding:6px 14px;
   font-size:0.82rem; font-weight:600; letter-spacing:0.02em;
@@ -129,7 +104,7 @@ a:hover{ color:var(--verde-500); }
 /* ===== FRANJA ===== */
 .franja-valores{
   background:var(--verde-900); color:var(--verde-200);
-  padding:9px 0; text-align:center; font-size:0.72rem;
+  padding:9px 16px; text-align:center; font-size:0.72rem;
   font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
 }
 
@@ -260,7 +235,7 @@ a:hover{ color:var(--verde-500); }
 }
 .pie p{ color:var(--texto-suave); font-size:0.9rem; }
 .pie ul{ list-style:none; padding:0; }
-.pie ul li{ margin-bottom:8px; }
+.pie ul li{ margin-bottom:8px; font-size:0.9rem; }
 .pie ul a{ color:var(--texto-suave); font-size:0.9rem; }
 .pie ul a:hover{ color:var(--verde-700); }
 .pie-legal{
@@ -281,29 +256,27 @@ a:hover{ color:var(--verde-500); }
   .menu a{ padding:6px 10px; font-size:0.78rem; }
   .contenedor{ padding:0 20px; }
   .pie-rejilla{ grid-template-columns:1fr; gap:28px; }
-  .cookie-modal{ padding:36px 24px; }
-  .cookie-acciones{ flex-direction:column; }
-  .cookie-acciones .boton-cookie{ width:100%; min-width:unset; }
+  .cookie-modal{ padding:16px 20px; }
+  .cookie-acciones{ width:100%; }
+  .cookie-acciones .boton-cookie{ flex:1; min-width:unset; }
 }
 </style>
 </head>
-<body>
+<body class="cookies-pendientes">
 
-<span id="aceptar"></span>
-<span id="rechazar"></span>
-
-<div class="cookie-overlay"></div>
-<div class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="titulo-cookies">
+<div class="cookie-banner" role="region" aria-label="Aviso de cookies">
   <div class="cookie-modal">
-    <h2 id="titulo-cookies">Aviso de cookies</h2>
-    <p>Usamos cookies para mejorar tu experiencia y analizar el tráfico de forma anónima. Al aceptar, nos permites ofrecerte contenido más relevante. También puedes rechazar las cookies no esenciales.</p>
-    <div class="cookie-acciones">
-      <a href="#rechazar" class="boton-cookie rechazar">Rechazar</a>
-      <a href="#aceptar" class="boton-cookie aceptar">Aceptar cookies</a>
+    <div class="cookie-texto">
+      <h2 id="titulo-cookies">Aviso de cookies</h2>
+      <p>Usamos almacenamiento técnico y medición anónima para mejorar la lectura. Puedes aceptar o rechazar las cookies no esenciales en cualquier momento.</p>
+      <div class="cookie-enlaces">
+        <a href="privacidad.html">Política de Privacidad</a> ·
+        <a href="politicas-cookies.html">Política de Cookies</a>
+      </div>
     </div>
-    <div class="cookie-enlaces">
-      <a href="privacidad.html">Política de Privacidad</a> ·
-      <a href="politicas-cookies.html">Política de Cookies</a>
+    <div class="cookie-acciones">
+      <button type="button" class="boton-cookie rechazar" data-cookie="rechazar">Rechazar</button>
+      <button type="button" class="boton-cookie aceptar" data-cookie="aceptar">Aceptar cookies</button>
     </div>
   </div>
 </div>
@@ -335,7 +308,7 @@ a:hover{ color:var(--verde-500); }
       <div class="contenedor">
         <span class="etiqueta-seccion">Contacto</span>
         <h1>Hablemos de movilidad con propósito</h1>
-        <p>¿Tienes una duda, sugerencia o quieres compartir tu experiencia? Escríbenos. Esta guía es educativa y gratuita, y tu opinión ayuda a mejorarla.</p>
+        <p>¿Tienes una duda, sugerencia o quieres compartir tu experiencia? Escríbenos. Esta guía es educativa y gratuita, administrada por <strong>PAULA ANDREA BOHORQUEZ JIMENEZ</strong> en Colombia.</p>
       </div>
     </section>
 
@@ -345,16 +318,16 @@ a:hover{ color:var(--verde-500); }
         <h2>Canales de contacto</h2>
         <dl class="dato-legal">
           <div>
+            <dt>Responsable</dt>
+            <dd>PAULA ANDREA BOHORQUEZ JIMENEZ</dd>
+          </div>
+          <div>
             <dt>Correo electrónico</dt>
-            <dd><a href="mailto:contacto@rumbovial.co">contacto@rumbovial.co</a></dd>
+            <dd><a href="mailto:fbilbao71@gmail.com">fbilbao71@gmail.com</a></dd>
           </div>
           <div>
             <dt>Emergencias</dt>
-            <dd>123</dd>
-          </div>
-          <div>
-            <dt>País</dt>
-            <dd>Colombia</dd>
+            <dd>123 · Colombia</dd>
           </div>
         </dl>
 
@@ -366,7 +339,7 @@ a:hover{ color:var(--verde-500); }
         <h2>Formulario de mensaje</h2>
         <p>Déjanos tu mensaje y te responderemos lo antes posible. Los campos marcados con * son obligatorios.</p>
 
-        <form class="form-contacto" action="mailto:contacto@rumbovial.co" method="post" enctype="text/plain">
+        <form class="form-contacto" action="mailto:fbilbao71@gmail.com" method="post" enctype="text/plain">
           <div class="campo">
             <label for="nombre">Nombre *</label>
             <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
@@ -390,7 +363,7 @@ a:hover{ color:var(--verde-500); }
 
         <div class="aviso exito">
           <h3>Transparencia total</h3>
-          <p>Esta guía está <strong>100% financiada y escrita por su autor</strong>. No se aceptan donaciones, no se procesan pagos y todo el contenido es de libre acceso. Si tu mensaje es una propuesta comercial, no podremos atenderla.</p>
+          <p>Esta guía está <strong>100% financiada y escrita por su responsable, PAULA ANDREA BOHORQUEZ JIMENEZ</strong>, en Colombia. No se aceptan donaciones, no se procesan pagos y todo el contenido es de libre acceso. Si tu mensaje es una propuesta comercial, no podremos atenderla.</p>
         </div>
 
       </div>
@@ -422,21 +395,44 @@ a:hover{ color:var(--verde-500); }
           </ul>
         </div>
         <div>
-          <h4>Contacto</h4>
+          <h4>Responsable y contacto</h4>
           <ul>
-            <li>📧 <a href="mailto:contacto@rumbovial.co">contacto@rumbovial.co</a></li>
-            <li>📞 Emergencias: 123</li>
+            <li>👤 PAULA ANDREA BOHORQUEZ JIMENEZ</li>
+            <li>📧 <a href="mailto:fbilbao71@gmail.com">fbilbao71@gmail.com</a></li>
+            <li>🇨🇴 Colombia · Emergencias: 123</li>
           </ul>
         </div>
       </div>
       <div class="pie-legal">
-        <p>© 2026 Rumbo Vial — Todos los derechos reservados.</p>
+        <p>© 2026 Rumbo Vial — Responsable: PAULA ANDREA BOHORQUEZ JIMENEZ. Todos los derechos reservados.</p>
         <p><a href="privacidad.html">Privacidad</a> · <a href="politicas-cookies.html">Cookies</a> · <a href="contacto.html">Contacto</a></p>
       </div>
     </div>
   </footer>
 
 </div>
+
+<script>
+(function () {
+  var body = document.body;
+  var CLAVE = 'rv_cookie_consent';
+  var botones = document.querySelectorAll('.boton-cookie');
+  try {
+    if (localStorage.getItem(CLAVE)) {
+      body.classList.remove('cookies-pendientes');
+    }
+  } catch (e) {}
+  botones.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var decision = btn.getAttribute('data-cookie') || 'rechazar';
+      try {
+        localStorage.setItem(CLAVE, decision);
+      } catch (e) {}
+      body.classList.remove('cookies-pendientes');
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
