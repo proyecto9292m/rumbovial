@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rumbo Vial | Seguridad vial y movilidad con propósito</title>
-<meta name="description" content="Rumbo Vial es una guía educativa sobre seguridad vial y movilidad con propósito en Colombia. Contenido libre y gratuito.">
+<meta name="description" content="Rumbo Vial es una guía educativa sobre seguridad vial y movilidad con propósito en Colombia. Contenido libre y gratuito sin pagos ni donaciones.">
+<meta name="author" content="PAULA ANDREA BOHORQUEZ JIMENEZ — Rumbo Vial">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0f1f12">
+<meta name="theme-color" content="#0f2413">
+<link rel="canonical" href="https://salmon-dune-03a2fb810.5.azurestaticapps.net/">
 <link rel="icon" href="img/favicon.ico" type="image/x-icon">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -45,53 +47,49 @@ body{
 a{ color:var(--verde-700); text-decoration:none; transition:color var(--trans); }
 a:hover{ color:var(--verde-500); }
 
-.cookie-overlay{ position:fixed; inset:0; background:rgba(10,26,13,0.82);
-  backdrop-filter:blur(6px); z-index:9998; }
-.cookie-banner{ position:fixed; inset:0; display:flex; align-items:center;
-  justify-content:center; padding:24px; z-index:9999; }
-.cookie-modal{ background:var(--blanco); max-width:520px; width:100%;
-  padding:48px 40px; border-radius:4px; box-shadow:0 30px 80px rgba(0,0,0,0.45);
-  text-align:center; border:1px solid var(--verde-300); border-top:4px solid var(--verde-700);
-  animation:entradaCookie 0.55s cubic-bezier(0.34,1.56,0.64,1); }
-@keyframes entradaCookie{ from{ transform:scale(0.9) translateY(24px); opacity:0; }
-  to{ transform:scale(1) translateY(0); opacity:1; } }
-.cookie-modal h2{ font-family:var(--fuente); font-size:1.55rem; margin-bottom:12px;
+/* ===== AVISO INFERIOR NO OBSTRUCTIVO ===== */
+.cookie-banner{
+  position:fixed; left:16px; right:16px; bottom:16px;
+  display:none; justify-content:center; z-index:9999; pointer-events:none;
+}
+body.cookies-pendientes .cookie-banner{ display:flex; }
+.cookie-modal{
+  background:var(--blanco); max-width:920px; width:100%;
+  padding:18px 24px; border-radius:4px;
+  box-shadow:0 12px 32px rgba(10,26,13,0.18);
+  border:1px solid var(--verde-300); border-left:4px solid var(--verde-700);
+  display:flex; align-items:center; justify-content:space-between;
+  gap:20px; flex-wrap:wrap; pointer-events:auto;
+}
+.cookie-texto{ flex:1; min-width:250px; }
+.cookie-modal h2{ font-family:var(--fuente); font-size:1.1rem; margin-bottom:4px;
   color:var(--verde-900); font-weight:700; line-height:1.25; }
-.cookie-modal p{ font-size:0.93rem; color:var(--texto-suave); margin-bottom:30px; line-height:1.7; }
-.cookie-acciones{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-.cookie-acciones .boton-cookie{ display:inline-block; padding:14px 34px; border-radius:3px;
-  font-weight:700; font-size:0.88rem; text-decoration:none; transition:all var(--trans);
-  min-width:150px; text-align:center; font-family:var(--fuente-sans); letter-spacing:0.03em;
+.cookie-modal p{ font-size:0.86rem; color:var(--texto-suave); margin-bottom:6px; line-height:1.5; }
+.cookie-acciones{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.cookie-acciones .boton-cookie{ display:inline-block; padding:10px 24px; border-radius:3px;
+  font-weight:700; font-size:0.84rem; text-decoration:none; transition:all var(--trans);
+  text-align:center; font-family:var(--fuente-sans); letter-spacing:0.03em;
   cursor:pointer; }
 .boton-cookie.aceptar{ background:var(--verde-700); color:var(--blanco); border:1.5px solid var(--verde-700); }
 .boton-cookie.aceptar:hover{ background:var(--verde-500); border-color:var(--verde-500); }
 .boton-cookie.rechazar{ background:transparent; color:var(--verde-800); border:1.5px solid var(--verde-300); }
 .boton-cookie.rechazar:hover{ border-color:var(--verde-600); color:var(--verde-600); }
-.cookie-enlaces{ margin-top:22px; font-size:0.8rem; color:var(--texto-suave); }
+.cookie-enlaces{ font-size:0.78rem; color:var(--texto-suave); }
 .cookie-enlaces a{ color:var(--verde-700); font-weight:600; }
 .cookie-enlaces a:hover{ text-decoration:underline; }
 
-body.cookies-pendientes .cookie-overlay{ display:block; }
-body.cookies-pendientes .cookie-banner{ display:flex; }
-body:not(.cookies-pendientes) .cookie-overlay,
-body:not(.cookies-pendientes) .cookie-banner{ display:none; }
-body.cookies-pendientes .contenido-principal{ display:none; }
-body:not(.cookies-pendientes) .contenido-principal{
-  display:block; animation:aparecer 0.5s ease; }
-@keyframes aparecer{ from{ opacity:0; transform:translateY(14px); }
-  to{ opacity:1; transform:translateY(0); } }
-
+/* ===== CABECERA ===== */
 .cabecera{ position:sticky; top:0; z-index:1000; background:rgba(242,249,243,0.95);
   backdrop-filter:blur(12px); border-bottom:1px solid var(--linea); }
 .barra-nav{ display:flex; align-items:center; justify-content:space-between;
-  padding:20px 32px; max-width:var(--max); margin:0 auto; }
+  padding:20px 32px; max-width:var(--max); margin:0 auto; flex-wrap:wrap; gap:12px; }
 .logo{ display:flex; align-items:center; gap:14px; font-family:var(--fuente);
   font-weight:700; font-size:1.3rem; color:var(--verde-900); letter-spacing:-0.01em; }
 .logo-icono{ width:38px; height:38px; border:1.5px solid var(--verde-600);
   color:var(--verde-700); border-radius:50%; display:grid; place-items:center;
   font-size:1rem; transition:all var(--trans); }
 .logo:hover .logo-icono{ background:var(--verde-600); color:var(--blanco); }
-.menu{ display:flex; gap:4px; list-style:none; align-items:center; }
+.menu{ display:flex; gap:4px; list-style:none; align-items:center; flex-wrap:wrap; }
 .menu a{ color:var(--texto-suave); padding:6px 14px; font-size:0.82rem;
   font-weight:600; letter-spacing:0.02em; border-radius:4px; position:relative; }
 .menu a::after{ content:''; position:absolute; left:14px; right:14px; bottom:2px;
@@ -102,7 +100,7 @@ body:not(.cookies-pendientes) .contenido-principal{
 .menu a.activo{ color:var(--verde-900); }
 .menu a.activo::after{ transform:scaleX(1); }
 
-.franja-valores{ background:var(--verde-900); color:var(--verde-200); padding:9px 0;
+.franja-valores{ background:var(--verde-900); color:var(--verde-200); padding:9px 16px;
   text-align:center; font-size:0.72rem; font-weight:700; letter-spacing:0.18em;
   text-transform:uppercase; }
 
@@ -204,7 +202,7 @@ p:last-child{ margin-bottom:0; }
 .banda-final{ background:var(--verde-900); color:var(--verde-200);
   padding:80px 0; text-align:center; }
 .banda-final h2{ color:var(--blanco); margin-bottom:20px; }
-.banda-final p{ font-size:1.08rem; color:rgba(255,255,255,0.82);
+.banda-final p{ font-size:1.08rem; color:rgba(255,255,255,0.85);
   max-width:740px; margin:0 auto; line-height:1.8; }
 .banda-final strong{ color:var(--verde-200); }
 
@@ -216,7 +214,7 @@ p:last-child{ margin-bottom:0; }
   font-family:var(--fuente); font-size:1rem; letter-spacing:0.02em; }
 .pie p{ color:var(--texto-suave); font-size:0.9rem; }
 .pie ul{ list-style:none; padding:0; }
-.pie ul li{ margin-bottom:8px; }
+.pie ul li{ margin-bottom:8px; font-size:0.9rem; }
 .pie ul a{ color:var(--texto-suave); font-size:0.9rem; }
 .pie ul a:hover{ color:var(--verde-700); }
 .pie-legal{ border-top:1px solid var(--linea); padding-top:26px;
@@ -241,26 +239,27 @@ p:last-child{ margin-bottom:0; }
   .pie-rejilla{ grid-template-columns:1fr; gap:28px; }
   .hero-botones{ flex-direction:column; align-items:stretch; }
   .boton{ text-align:center; }
-  .cookie-modal{ padding:36px 24px; }
-  .cookie-acciones{ flex-direction:column; }
-  .cookie-acciones .boton-cookie{ width:100%; min-width:unset; }
+  .cookie-modal{ padding:16px 20px; }
+  .cookie-acciones{ width:100%; }
+  .cookie-acciones .boton-cookie{ flex:1; min-width:unset; }
 }
 </style>
 </head>
 <body class="cookies-pendientes">
 
-<div class="cookie-overlay"></div>
-<div class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="titulo-cookies">
+<div class="cookie-banner" role="region" aria-label="Aviso de cookies">
   <div class="cookie-modal">
-    <h2 id="titulo-cookies">Aviso de cookies</h2>
-    <p>Usamos cookies para mejorar tu experiencia y analizar el tráfico de forma anónima. Al aceptar, nos permites ofrecerte contenido más relevante. También puedes rechazar las cookies no esenciales.</p>
+    <div class="cookie-texto">
+      <h2 id="titulo-cookies">Aviso de cookies</h2>
+      <p>Usamos almacenamiento técnico y medición anónima para mejorar la lectura. Puedes aceptar o rechazar las cookies no esenciales en cualquier momento.</p>
+      <div class="cookie-enlaces">
+        <a href="privacidad.html">Política de Privacidad</a> ·
+        <a href="politicas-cookies.html">Política de Cookies</a>
+      </div>
+    </div>
     <div class="cookie-acciones">
       <button type="button" class="boton-cookie rechazar" data-cookie="rechazar">Rechazar</button>
       <button type="button" class="boton-cookie aceptar" data-cookie="aceptar">Aceptar cookies</button>
-    </div>
-    <div class="cookie-enlaces">
-      <a href="privacidad.html">Política de Privacidad</a> ·
-      <a href="politicas-cookies.html">Política de Cookies</a>
     </div>
   </div>
 </div>
@@ -293,7 +292,7 @@ p:last-child{ margin-bottom:0; }
         <div class="hero-grid">
           <div>
             <h1>Traza tu rumbo con <em>seguridad</em> en Colombia</h1>
-            <p class="subtitulo">Rumbo Vial es una guía educativa sobre seguridad vial y movilidad con propósito. Aprende a moverte como un navegante: atento, firme y consciente del entorno.</p>
+            <p class="subtitulo">Rumbo Vial es una guía educativa sobre seguridad vial y movilidad con propósito. Aprende a moverte con atención, criterio y conciencia del entorno en Colombia.</p>
             <div class="hero-botones">
               <a href="#seguridad" class="boton primario">Comenzar a aprender</a>
               <a href="#indice" class="boton secundario">Ver todos los temas</a>
@@ -318,20 +317,20 @@ p:last-child{ margin-bottom:0; }
         <div class="seccion-encabezado">
           <span class="etiqueta-seccion">Sección 1 · Sobre esta guía</span>
           <h2>Un proyecto educativo con rumbo firme</h2>
-          <p>Rumbo Vial nace como una iniciativa personal para compartir información útil sobre cómo movernos con propósito en Colombia.</p>
+          <p>Rumbo Vial nace como una iniciativa educativa independiente para compartir información clara sobre seguridad vial y movilidad en Colombia.</p>
         </div>
         <div class="aviso exito">
           <h3>📌 Aviso importante de financiación</h3>
-          <p>Esta guía educativa está <strong>100% financiada y escrita por su autor</strong>. <strong>No se aceptan donaciones. No se procesan pagos. No se vende ningún producto ni servicio.</strong> Todo el contenido es de <strong>libre acceso</strong>.</p>
+          <p>Esta guía educativa está <strong>100% financiada y escrita por su responsable, PAULA ANDREA BOHORQUEZ JIMENEZ</strong>, en Colombia. <strong>No se aceptan donaciones. No se procesan pagos. No se vende ningún producto ni servicio.</strong> Todo el contenido es de <strong>libre acceso</strong>.</p>
         </div>
         <div class="rejilla rejilla-3" style="gap:20px;">
           <div class="tarjeta"><span class="icono">⚓</span><h3>Nuestro objetivo</h3><p>Compartir información clara sobre seguridad vial y movilidad con propósito.</p></div>
-          <div class="tarjeta"><span class="icono">🤝</span><h3>Para quién es</h3><p>Para cualquier persona que quiera moverse con firmeza y atención.</p></div>
-          <div class="tarjeta"><span class="icono">💚</span><h3>Sin ánimo de lucro</h3><p>Es una iniciativa personal de divulgación sin fines comerciales.</p></div>
+          <div class="tarjeta"><span class="icono">🤝</span><h3>Para quién es</h3><p>Para peatones, ciclistas, motociclistas, conductores, pasajeros y familias.</p></div>
+          <div class="tarjeta"><span class="icono">💚</span><h3>Sin fines comerciales</h3><p>Es una iniciativa educativa de divulgación sin fines de lucro ni intermediación.</p></div>
         </div>
         <div class="aviso info" style="margin-top:26px;">
           <h3>Aviso de contenido educativo</h3>
-          <p>La información de este sitio es <strong>educativa y orientativa</strong>. No reemplaza la normativa oficial de tránsito ni las indicaciones de las autoridades.</p>
+          <p>La información de este sitio es <strong>educativa y orientativa</strong>. No reemplaza la normativa oficial de tránsito ni las indicaciones de las autoridades competentes en Colombia.</p>
         </div>
       </div>
     </section>
@@ -359,19 +358,19 @@ p:last-child{ margin-bottom:0; }
           <h2>¿Qué es la seguridad vial?</h2>
         </div>
         <p>La <strong>seguridad vial</strong> es el conjunto de acciones, normas y comportamientos orientados a <strong>prevenir los siniestros de tránsito y reducir sus consecuencias</strong>.</p>
-        <p>Como una quilla que estabiliza la nave, la seguridad vial nos da rumbo y equilibrio en cada trayecto.</p>
+        <p>Mantener atención y respeto en cada trayecto ayuda a proteger la vida y la integridad de todos los actores viales.</p>
         <div class="aviso peligro">
           <h3>¿Por qué decimos "siniestro" y no "accidente"?</h3>
-          <p>Porque la mayoría de los hechos de tránsito son <strong>prevenibles</strong>: tienen causas como el exceso de velocidad, el alcohol o la distracción.</p>
+          <p>Porque la mayoría de los hechos de tránsito son <strong>prevenibles</strong> y se asocian a factores como el exceso de velocidad, el alcohol o la distracción.</p>
         </div>
         <h3 style="margin-top:36px; margin-bottom:20px; font-family:var(--fuente); font-size:1.3rem;">Los pilares de la seguridad vial</h3>
         <div class="rejilla rejilla-3" style="gap:20px;">
           <div class="tarjeta"><span class="icono">⚓</span><h3>Comportamiento</h3><p>Educación y cultura vial.</p></div>
-          <div class="tarjeta"><span class="icono">🛣️</span><h3>Vías seguras</h3><p>Infraestructura que perdona errores.</p></div>
-          <div class="tarjeta"><span class="icono">🚗</span><h3>Vehículos seguros</h3><p>Vehículos en buen estado.</p></div>
-          <div class="tarjeta"><span class="icono">🚑</span><h3>Atención oportuna</h3><p>Respuesta rápida tras un siniestro.</p></div>
-          <div class="tarjeta"><span class="icono">📜</span><h3>Gestión y normas</h3><p>Leyes que ordenan el sistema.</p></div>
-          <div class="tarjeta"><span class="icono">📊</span><h3>Datos y prevención</h3><p>Estudiar para evitar siniestros.</p></div>
+          <div class="tarjeta"><span class="icono">🛣️</span><h3>Vías seguras</h3><p>Infraestructura que reduce riesgos.</p></div>
+          <div class="tarjeta"><span class="icono">🚗</span><h3>Vehículos seguros</h3><p>Vehículos en buen estado técnico y mecánico.</p></div>
+          <div class="tarjeta"><span class="icono">🚑</span><h3>Atención oportuna</h3><p>Respuesta rápida tras un siniestro vial.</p></div>
+          <div class="tarjeta"><span class="icono">📜</span><h3>Gestión y normas</h3><p>Leyes y reglas que ordenan el sistema.</p></div>
+          <div class="tarjeta"><span class="icono">📊</span><h3>Datos y prevención</h3><p>Estudiar para prevenir nuevos siniestros.</p></div>
         </div>
       </div>
     </section>
@@ -400,13 +399,13 @@ p:last-child{ margin-bottom:0; }
           <span class="etiqueta-seccion">Sección 5 · Transporte público</span>
           <h2>¿Cómo funciona el transporte público en Colombia?</h2>
         </div>
-        <p>El transporte público en Colombia es el conjunto de servicios que permiten que las personas se desplacen pagando un pasaje, en vehículos compartidos operados de forma organizada.</p>
+        <p>El transporte público en Colombia es el conjunto de servicios que permiten que las personas se desplacen en vehículos compartidos operados de forma organizada según la normativa vigente.</p>
         <h3 style="margin-top:36px; margin-bottom:20px; font-family:var(--fuente); font-size:1.3rem;">Tipos de transporte público</h3>
         <div class="rejilla rejilla-2" style="gap:20px;">
           <div class="tarjeta"><span class="icono">🚇</span><h3>Transporte masivo</h3><p>Sistemas de gran capacidad: metros y sistemas tipo BRT con carriles exclusivos.</p></div>
           <div class="tarjeta"><span class="icono">🚌</span><h3>Transporte colectivo</h3><p>Buses y busetas que circulan por rutas urbanas en calles compartidas.</p></div>
-          <div class="tarjeta"><span class="icono">🚕</span><h3>Transporte individual</h3><p>Taxis y servicios autorizados de puerta a puerta.</p></div>
-          <div class="tarjeta"><span class="icono">🚐</span><h3>Transporte intermunicipal</h3><p>Buses que conectan ciudades y municipios desde terminales.</p></div>
+          <div class="tarjeta"><span class="icono">🚕</span><h3>Transporte individual</h3><p>Taxis y modalidades autorizadas de desplazamiento directo.</p></div>
+          <div class="tarjeta"><span class="icono">🚐</span><h3>Transporte intermunicipal</h3><p>Buses que conectan ciudades y municipios desde terminales autorizadas.</p></div>
         </div>
       </div>
     </section>
@@ -427,12 +426,12 @@ p:last-child{ margin-bottom:0; }
             <dd>Suceso en la vía que causa daños, lesiones o muertes. Se prefiere este término a "accidente".</dd>
           </dl>
           <dl class="glosario-item">
-            <dt>Quilla vial</dt>
-            <dd>Principio de estabilidad y rumbo que guía el comportamiento seguro en la vía.</dd>
+            <dt>Conducción preventiva</dt>
+            <dd>Práctica de anticipar riesgos en la vía y mantener distancia y atención constantes.</dd>
           </dl>
           <dl class="glosario-item">
             <dt>SOAT</dt>
-            <dd>Seguro Obligatorio de Accidentes de Tránsito, que cubre atención a víctimas.</dd>
+            <dd>Seguro Obligatorio de Accidentes de Tránsito en Colombia, que cubre atención a víctimas.</dd>
           </dl>
           <dl class="glosario-item">
             <dt>Cultura vial</dt>
@@ -455,20 +454,20 @@ p:last-child{ margin-bottom:0; }
           </div>
           <div class="faq-item">
             <h3>¿Quién financia este sitio?</h3>
-            <p>Esta guía está <strong>financiada y escrita en su totalidad por su autor</strong>, como un aporte educativo a la comunidad.</p>
+            <p>Esta guía está <strong>financiada y escrita en su totalidad por su responsable, PAULA ANDREA BOHORQUEZ JIMENEZ</strong>, en Colombia, como aporte educativo independiente.</p>
           </div>
           <div class="faq-item">
             <h3>¿La información reemplaza la normativa oficial?</h3>
-            <p>No. El contenido es educativo y orientativo. La norma oficial en Colombia es el Código Nacional de Tránsito.</p>
+            <p>No. El contenido es educativo y orientativo. La norma oficial en Colombia es el Código Nacional de Tránsito y las disposiciones de las autoridades competentes.</p>
           </div>
           <div class="faq-item">
             <h3>¿Usan cookies?</h3>
-            <p>Este sitio no utiliza cookies ni scripts de seguimiento. Es contenido educativo de libre acceso.</p>
+            <p>El sitio utiliza almacenamiento local para recordar tu elección del aviso y medición anónima según nuestra <a href="politicas-cookies.html">Política de Cookies</a>.</p>
           </div>
         </div>
         <div class="aviso exito" style="margin-top:34px;">
           <h3>¿Te resultó útil esta guía?</h3>
-          <p>Compártela con tu familia, tus amigos o tu comunidad. Difundir educación vial también salva vidas.</p>
+          <p>Compártela con tu familia, tus amigos o tu comunidad. Difundir educación vial también ayuda a prevenir siniestros.</p>
           <a href="contacto.html" class="boton primario" style="margin-top:14px; display:inline-block;">Escríbenos tu opinión</a>
         </div>
       </div>
@@ -477,7 +476,7 @@ p:last-child{ margin-bottom:0; }
     <section class="banda-final">
       <div class="contenedor" style="max-width:820px;">
         <h2>Compromiso de transparencia</h2>
-        <p><strong>Rumbo Vial</strong> es una guía educativa <strong>100% financiada y escrita por su autor</strong>. No se aceptan donaciones, no se procesan pagos y no se vende ningún producto o servicio. Todo el contenido es de <strong>libre acceso</strong>.</p>
+        <p><strong>Rumbo Vial</strong> es una guía educativa <strong>100% financiada y escrita por su responsable, PAULA ANDREA BOHORQUEZ JIMENEZ</strong>, en Colombia. No se aceptan donaciones, no se procesan pagos y no se vende ningún producto o servicio. Todo el contenido es de <strong>libre acceso</strong>.</p>
       </div>
     </section>
   </main>
@@ -507,15 +506,16 @@ p:last-child{ margin-bottom:0; }
           </ul>
         </div>
         <div>
-          <h4>Contacto</h4>
+          <h4>Responsable y contacto</h4>
           <ul>
-            <li>📧 <a href="mailto:contacto@rumbovial.co">contacto@rumbovial.co</a></li>
-            <li>📞 Emergencias: 123</li>
+            <li>👤 PAULA ANDREA BOHORQUEZ JIMENEZ</li>
+            <li>📧 <a href="mailto:fbilbao71@gmail.com">fbilbao71@gmail.com</a></li>
+            <li>🇨🇴 Colombia · Emergencias: 123</li>
           </ul>
         </div>
       </div>
       <div class="pie-legal">
-        <p>© 2026 Rumbo Vial — Todos los derechos reservados.</p>
+        <p>© 2026 Rumbo Vial — Responsable: PAULA ANDREA BOHORQUEZ JIMENEZ. Todos los derechos reservados.</p>
         <p><a href="privacidad.html">Privacidad</a> · <a href="politicas-cookies.html">Cookies</a> · <a href="contacto.html">Contacto</a></p>
       </div>
     </div>
@@ -526,9 +526,19 @@ p:last-child{ margin-bottom:0; }
 <script>
 (function () {
   var body = document.body;
+  var CLAVE = 'rv_cookie_consent';
   var botones = document.querySelectorAll('.boton-cookie');
+  try {
+    if (localStorage.getItem(CLAVE)) {
+      body.classList.remove('cookies-pendientes');
+    }
+  } catch (e) {}
   botones.forEach(function (btn) {
     btn.addEventListener('click', function () {
+      var decision = btn.getAttribute('data-cookie') || 'rechazar';
+      try {
+        localStorage.setItem(CLAVE, decision);
+      } catch (e) {}
       body.classList.remove('cookies-pendientes');
     });
   });
